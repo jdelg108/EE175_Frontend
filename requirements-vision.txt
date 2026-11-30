@@ -1,2 +1,0 @@
-# YOLO26n and its Python dependencies. Weight file downloads separately on first use.
-ultralytics>=8.4.0
