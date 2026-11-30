@@ -2,10 +2,10 @@
 
 ### Quick Start in VS Code
 ```powershell
-   $env:OPENALPR_COMMAND = "C:\Users\05jde\Downloads\openalpr-2.3.0-win-64bit\openalpr_64\alpr.exe"
-   $env:TESSERACT_COMMAND = "C:\path\to\Tesseract-OCR\tesseract.exe
-   $env:YOLO_WEIGHTS = "C:\path\to\yolo26n.pt"  
-   .\.venv\Scripts\python.exe backend/server.py  
+$env:OPENALPR_COMMAND = "C:\Users\05jde\Downloads\openalpr-2.3.0-win-64bit\openalpr_64\alpr.exe"
+$env:TESSERACT_COMMAND = "C:\path\to\Tesseract-OCR\tesseract.exe
+$env:YOLO_WEIGHTS = "C:\path\to\yolo26n.pt"  
+.\.venv\Scripts\python.exe backend/server.py  
    ```
 
 A local, editable senior design prototype for scanning license plates and reviewing parking records. It has separate frontend and backend files, OpenALPR for plate numbers, an experimental Tesseract state-name fallback, and optional YOLO26n object detection.
