@@ -191,4 +191,8 @@ The present video is the operator computer's webcam. Connecting a rover feed, se
 
 Keep the repository private and invite teammates under **Settings > Collaborators**. Teammates accept the invitation, then download or clone the repository and follow the setup above. To contribute changes with GitHub Desktop: pull the latest changes, edit and test, enter a commit summary, select **Commit**, then **Push origin**. Agree with your team on branches and review before merging shared work.
 
+<<<<<<< HEAD
 Do not commit databases containing plates or images, virtual environments, credentials, or model downloads. Add a `.gitignore` in the project root before the initial commit. If a sensitive file has already been tracked, simply adding `.gitignore` will not remove it from existing commits or history.
+=======
+Do not commit databases containing plates or images, virtual environments, credentials, or model downloads. Add a `.gitignore` in the project root before the initial commit. If a sensitive file has already been tracked, simply adding `.gitignore` will not remove it from existing commits or history.
+>>>>>>> 0de49ca4d8df46a166c04efc33c609928dc955df
