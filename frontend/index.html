@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101e25">
+  <title>Parking Rover · Operator Console</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" type="image/png" href="./assets/ucr_logo.png">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-logo" src="./assets/ucr_logo.png" alt="UC Riverside logo">
+  </div>
+
+  <div class="top-right"><span class="badge simulation"><span class="dot"></span> Parking Enforcement</span></div>
+</header>
+<main>
+  <div class="page-heading"><div><p class="eyebrow">OPERATIONS / OVERVIEW</p><h1>Operator dashboard</h1><p>Monitor the patrol and review plate detections.</p></div><button class="button secondary" id="demo-detection">+ Add demo scan</button></div>
+  <section class="metrics" aria-label="Rover overview">
+    <article class="metric"><div>ROVER STATUS <span>◉</span></div><strong id="rover-status">Offline</strong><small id="rover-status-detail">No rover connected</small></article>
+    <article class="metric"><div>BATTERY LEVEL <span>▣</span></div><strong id="battery">—</strong><small id="battery-detail">Awaiting telemetry</small></article>
+    <article class="metric"><div>PLATES SCANNED <span>▤</span></div><strong><span id="scan-count">0</span> <em>/ <span id="spaces-count">56</span></em></strong><small>Detections / parking spaces</small></article>
+    <article class="metric"><div>NEEDS REVIEW <span>◇</span></div><strong id="review-count">0</strong><small>Awaiting human review</small></article>
+  </section>
+  <div class="two-col top-grid">
+    <section class="card"><div class="card-head"><div><h2>License plate camera</h2><p>Test with your webcam or an uploaded image</p></div><span class="tag">LOCAL TEST</span></div>
+      <div class="feed" id="plate-feed"><video id="plate-video" playsinline muted></video><div class="feed-empty" id="plate-empty"><span>▣</span><strong>Plate camera is offline</strong><small>Start a camera or choose an image to test OpenALPR.</small></div><div class="feed-label">PLATE CAMERA / 01</div></div>
+      <div class="feed-actions"><button class="button secondary" id="plate-start">Start camera</button><button class="button secondary" id="plate-stop" disabled>Stop</button><button class="button primary" id="plate-scan" disabled>Scan frame</button><label class="button secondary upload">Upload image<input id="plate-upload" type="file" accept="image/jpeg,image/png"></label></div>
+      <p class="card-foot">OpenALPR runs only when you scan a frame or upload an image.</p>
+    </section>
+    <section class="card details"><div class="card-head"><div><h2>License plate details</h2><p>Inspect before recording a decision</p></div><span class="tag amber" id="selected-badge">NEEDS REVIEW</span></div>
+      <div class="plate-display"><div class="plate-label">DETECTED PLATE <span id="plate-region">REGION UNKNOWN</span></div><div class="plate-value" id="plate-number">—</div><div class="plate-certainty" id="plate-certainty">Select a detection below.</div></div>
+      <div class="detail-grid"><div><small>LOCATION</small><strong id="plate-location">—</strong></div><div><small>DATE & TIME</small><strong id="plate-time">—</strong></div><div><small>REVIEW STATUS</small><strong id="plate-status">—</strong></div><div><small>IMAGE</small><strong id="plate-evidence-state">—</strong></div></div>
+      <div class="evidence" id="evidence"><img id="evidence-img" alt="Image captured with the selected plate detection"><span id="evidence-placeholder">No captured image attached to this detection.</span></div>
+      <label class="note-label" for="review-note">REVIEW NOTE <span>(optional)</span></label><input id="review-note" maxlength="500" placeholder="Add context for the team">
+      <div class="decision-row"><button class="button secondary" data-status="Valid">✓ Mark valid</button><button class="button secondary" data-status="Invalid">× Mark invalid</button><button class="button primary" data-status="Escalated">↗ Escalate & save evidence</button></div>
+      <p class="card-foot">A human records each decision. No permit database or ticket system is connected.</p>
+    </section>
+  </div>
+  <section class="card history"><div class="card-head history-head"><div><h2>Plate history <span id="history-count"></span></h2><p>Showing the most recent detections first</p></div><div class="filters" role="group" aria-label="Filter by review status"><button class="active" data-filter="All">All</button><button data-filter="Needs Review">Needs review</button><button data-filter="Escalated">Escalated</button><button data-filter="Valid">Valid</button><button data-filter="Invalid">Invalid</button></div></div>
+    <div class="table-scroll"><table><thead><tr><th>SCANNED PLATE</th><th>CERTAINTY</th><th>REVIEW STATUS</th><th>LOCATION</th><th>DATE & TIME</th><th></th></tr></thead><tbody id="history-rows"></tbody></table><div id="history-empty" class="empty" hidden>No detections in this view.</div></div>
+  </section>
+  <div class="two-col lower-grid">
+    <section class="card"><div class="card-head"><div><h2>Navigation camera</h2><p>YOLO26n object detection test</p></div><span class="tag">LOCAL TEST</span></div>
+      <div class="feed" id="nav-feed"><video id="nav-video" playsinline muted></video><div class="feed-empty" id="nav-empty"><span>◎</span><strong>Navigation camera is offline</strong><small>Run object detection on a captured or uploaded image.</small></div><div class="feed-label">NAVIGATION / 02</div></div>
+      <div class="feed-actions"><button class="button secondary" id="nav-start">Start camera</button><button class="button secondary" id="nav-stop" disabled>Stop</button><button class="button primary" id="nav-scan" disabled>Detect objects</button><label class="button secondary upload">Upload image<input id="nav-upload" type="file" accept="image/jpeg,image/png"></label></div>
+      <div class="object-result"><canvas id="result-canvas" hidden aria-label="Object detection image"></canvas><p id="object-summary">No object detection run yet.</p></div><p class="card-foot">Object boxes alone do not measure distance or prevent collisions.</p>
+    </section>
+    <section class="card control"><div class="card-head"><div><h2>Rover controls</h2><p>Mode selection · demonstration only</p></div><span class="tag amber">SIMULATED</span></div><div class="mode-label">CURRENT MODE</div><div class="mode-value" id="mode-value">Autonomous</div><div class="mode-buttons"><button class="button secondary" data-mode="Autonomous">Autonomous</button><button class="button secondary" data-mode="Manual">Manual</button></div><div class="controls-placeholder"><span>⊕</span><strong>Manual controls not connected</strong><p>Mode selection changes the dashboard only. No commands are sent to a rover.</p></div></section>
+  </div>
+  <div class="two-col bottom-grid">
+    <section class="card"><div class="card-head"><div><h2>Patrol route</h2><p>Preloaded lot map · illustration</p></div><span class="tag">LOT 10</span></div><div class="map"><img
+            src="./assets/temp_ParkingLot10_PreloadedMap.png"
+            alt="Lot 10 parking lot map"
+        >
+        </div>
+        
+        <div class="map-footer"><span id="lot-name">Lot 10</span><span>Total parking spaces: <strong id="total-spaces">56</strong></span></div></section>
+    <section class="card"><div class="card-head"><div><h2>System error log</h2><p>Recent alerts from the backend</p></div><span class="tag">EVENTS</span></div><div id="alerts" class="alerts"><div class="empty">No alerts recorded. Rover connection is not configured.</div></div></section>
+  </div>
+  <footer><span>ROVER / OPS · SENIOR DESIGN</span><span>Local prototype · No real rover connected</span></footer>
+</main><div id="toast" role="status" aria-live="polite"></div>
+</body></html>
