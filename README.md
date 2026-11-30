@@ -1,5 +1,13 @@
 # Parking Rover Operator Dashboard
 
+### Quick Start in VS Code
+```powershell
+   $env:OPENALPR_COMMAND = "C:\Users\05jde\Downloads\openalpr-2.3.0-win-64bit\openalpr_64\alpr.exe"
+   $env:TESSERACT_COMMAND = "C:\path\to\Tesseract-OCR\tesseract.exe
+   $env:YOLO_WEIGHTS = "C:\path\to\yolo26n.pt"  
+   .\.venv\Scripts\python.exe backend/server.py  
+   ```
+
 A local, editable senior design prototype for scanning license plates and reviewing parking records. It has separate frontend and backend files, OpenALPR for plate numbers, an experimental Tesseract state-name fallback, and optional YOLO26n object detection.
 
 **Prototype limitations:** The state feature depends on the current `backend/vision.py` containing the team's Tesseract changes. It suggests states for human review, and can be wrong or return Unknown; it is not a plate-style classifier. There is no real permit database, rover, motor control, or Supabase authentication connected. YOLO detects objects in requested frames; it does not calculate collision risk or stop the rover. Do not use this prototype as a vehicle safety system. It binds to your own computer and has no login; do not expose it to a network or the internet.
