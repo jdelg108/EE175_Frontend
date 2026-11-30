@@ -1,2 +1,0 @@
-# Local dashboard: Python 3.9+ standard library only.
-# For YOLO26n, additionally install requirements-vision.txt.
