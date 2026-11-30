@@ -3,7 +3,7 @@
 ### Quick Start in VS Code
 ```powershell
 $env:OPENALPR_COMMAND = "C:\Users\05jde\Downloads\Senior_Design_Testing\openalpr-2.3.0-win-64bit\openalpr_64\alpr.exe"
-$env:TESSERACT_COMMAND = "C:\path\to\Tesseract-OCR\tesseract.exe
+$env:TESSERACT_COMMAND = "C:\path\to\Tesseract-OCR\tesseract.exe"
 $env:YOLO_WEIGHTS = "C:\path\to\yolo26n.pt"  
 .\.venv\Scripts\python.exe backend/server.py  
    ```
